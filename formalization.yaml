@@ -31,11 +31,13 @@ sources:
       - Vladimir Shevelev
     id: arXiv:0911.5478
     type: paper
-    relationship: background
+    relationship: adapts
     note: >-
       Derives the twin-prime property of the records from an unproved observation (no other
-      increment in the last stretch before a main increment). The theorem proved here is a local
-      form of that mechanism, with the hypothesis placed on a single stretch.
+      increment in the last stretch before a main increment). The theorem proved here adapts that
+      mechanism to a local statement: the hypothesis is placed on a single stretch and the
+      conclusion is proved for that stretch. It is not a formalization of a theorem stated in
+      the paper.
   - title: "An infinite set of generators of primes based on the Rowland idea and conjectures concerning twin primes"
     authors:
       - Vladimir Shevelev

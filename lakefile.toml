@@ -1,0 +1,14 @@
+name = "a166944Palomar"
+defaultTargets = ["A166944Palomar"]
+
+[leanOptions]
+autoImplicit = false
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.35.0"
+
+[[lean_lib]]
+name = "A166944Palomar"
+roots = ["Challenge", "Solution", "A166944"]

@@ -1,0 +1,110 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: v0.4
+project:
+  name: "Twin primes from a long gap in OEIS A166944"
+  description: >-
+    A Lean 4 / Mathlib proof of a local theorem about Shevelev's sequence OEIS A166944
+    (a(1) = 2, a(n) = a(n-1) + gcd(n, a(n-1)) for even n and a(n-1) + gcd(n-2, a(n-1)) for odd n),
+    stated for the definitions of google-deepmind/formal-conjectures
+    (FormalConjectures/OEIS/166944.lean). Write d(n) = a(n) - a(n-1). Let n0 >= 1 be an index with
+    a(n0) = n0 + 1 + u, u odd, u >= 5, n0 < u + 4, and let n1 be the first later index with
+    d(n1) > 1. If (n1 - n0)^2 > 4(u + 2), then d(n1) = u + 2, n1 = u + 4, and u and u + 2 are both
+    prime, so d(n1) is the greater of a pair of twin primes. Shevelev's conjecture, that every
+    record of d above 5 is the greater of a pair of twin primes, is not proved: the gap hypothesis
+    is not known to hold at every record. The repository also contains the supporting structure
+    theorems (the dichotomy between a full jump and a jump of at most a third, and the propagation
+    of states).
+  authors:
+    - James Campbell Ross Stuart Kerr
+  responsible_maintainers:
+    - James Campbell Ross Stuart Kerr
+  license: Apache-2.0
+classification:
+  arxiv:
+    - math.NT
+  msc2020:
+    - 11B83
+    - 11A41
+sources:
+  - title: "Three theorems on twin primes"
+    authors:
+      - Vladimir Shevelev
+    id: arXiv:0911.5478
+    type: paper
+    relationship: background
+    note: >-
+      Derives the twin-prime property of the records from an unproved observation (no other
+      increment in the last stretch before a main increment). The theorem proved here is a local
+      form of that mechanism, with the hypothesis placed on a single stretch.
+  - title: "An infinite set of generators of primes based on the Rowland idea and conjectures concerning twin primes"
+    authors:
+      - Vladimir Shevelev
+    id: arXiv:0910.4676
+    type: paper
+    relationship: background
+    note: Source of the sequence and of the conjecture.
+related_formalizations:
+  - id: https://github.com/google-deepmind/formal-conjectures/blob/cd7eb4d653bce6ebc93280bd447895372ae17fc3/FormalConjectures/OEIS/166944.lean
+    relationship: builds-on
+    note: >-
+      Source of the definitions a, d and IsGreaterTwinPrime, copied into Challenge.lean. The
+      theorem is proposed there as a solved variant of the open conjecture (pull request 10734).
+  - id: https://github.com/QuantQJ/a166944-lean/tree/de95a7f29f70a3fe4a5621f39541a43427faecd6
+    relationship: adapts
+    note: >-
+      Source of the proof, by the same author (Zenodo 10.5281/zenodo.24899966 for its first
+      version). A166944.lean is ported here to Lean's module system with no change to statements
+      or proofs.
+automation:
+  methods:
+    - method: agent
+      models: ["OpenAI Codex (model version not recorded)", "Claude (via Claude Code)"]
+      framework: "n/a"
+      tool_setup: >-
+        Proof development (A166944.lean): AI coding agents working in a local Lean 4 / Mathlib
+        checkout, directed by the author.
+    - method: agent
+      models:
+        - Claude Fable 5.2
+      framework: Claude Code
+      tool_setup: >-
+        The bridge to the formal-conjectures definitions, the port to the module system,
+        Challenge.lean, Solution.lean and the metadata files.
+  notes: >-
+    A mix of human direction and AI agents. The Lean proof was written by AI coding agents and
+    compiled locally.
+status:
+  scope: >-
+    One theorem, OeisA166944.conjecture.variants.twin_of_gap. The conjecture of the
+    formal-conjectures file is out of scope and remains open.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  main_results:
+    - declaration: OeisA166944.conjecture.variants.twin_of_gap
+      file: Solution.lean
+      sorry_count: 0
+      axioms:
+        - propext
+        - Classical.choice
+        - Quot.sound
+      comparator_config: comparator.json
+fidelity:
+  divergences: >-
+    The three definitions are copied character for character from the formal-conjectures file. The
+    theorem statement is the author's and is not in that file at the cited commit.
+review:
+  status: "self-assessed"
+  reviewers:
+    - "none"
+  notes: >-
+    Local check on 17 December 2026: lake build completed, and #print axioms of the theorem gives
+    propext, Classical.choice, Quot.sound. Comparator was not run locally. The Lean proof has not
+    been reviewed by a third party.
+acknowledgements: >-
+  Built on Lean 4 and Mathlib. The definitions are from google-deepmind/formal-conjectures
+  (Apache-2.0, The Formal Conjectures Authors). The sequence and the conjecture are due to
+  V. Shevelev.

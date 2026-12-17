@@ -1,0 +1,6 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": ["OeisA166944.conjecture.variants.twin_of_gap"],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}
